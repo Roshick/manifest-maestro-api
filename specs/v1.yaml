@@ -410,6 +410,8 @@ components:
       properties:
         name:
           type: string
+        alias:
+          type: string
         version:
           type: string
         appVersion:

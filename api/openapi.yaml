@@ -523,6 +523,7 @@ components:
     HelmChartMetadata:
       example:
         name: name
+        alias: alias
         version: version
         appVersion: appVersion
         dependencies:
@@ -530,6 +531,8 @@ components:
         - null
       properties:
         name:
+          type: string
+        alias:
           type: string
         version:
           type: string
