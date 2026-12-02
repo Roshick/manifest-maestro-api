@@ -22,6 +22,7 @@ var _ MappedNullable = &HelmChartMetadata{}
 // HelmChartMetadata struct for HelmChartMetadata
 type HelmChartMetadata struct {
 	Name string `json:"name"`
+	Alias *string `json:"alias,omitempty"`
 	Version string `json:"version"`
 	AppVersion *string `json:"appVersion,omitempty"`
 	Dependencies []HelmChartMetadata `json:"dependencies"`
@@ -72,6 +73,38 @@ func (o *HelmChartMetadata) GetNameOk() (*string, bool) {
 // SetName sets field value
 func (o *HelmChartMetadata) SetName(v string) {
 	o.Name = v
+}
+
+// GetAlias returns the Alias field value if set, zero value otherwise.
+func (o *HelmChartMetadata) GetAlias() string {
+	if o == nil || IsNil(o.Alias) {
+		var ret string
+		return ret
+	}
+	return *o.Alias
+}
+
+// GetAliasOk returns a tuple with the Alias field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *HelmChartMetadata) GetAliasOk() (*string, bool) {
+	if o == nil || IsNil(o.Alias) {
+		return nil, false
+	}
+	return o.Alias, true
+}
+
+// HasAlias returns a boolean if a field has been set.
+func (o *HelmChartMetadata) HasAlias() bool {
+	if o != nil && !IsNil(o.Alias) {
+		return true
+	}
+
+	return false
+}
+
+// SetAlias gets a reference to the given string and assigns it to the Alias field.
+func (o *HelmChartMetadata) SetAlias(v string) {
+	o.Alias = &v
 }
 
 // GetVersion returns the Version field value
@@ -165,6 +198,9 @@ func (o HelmChartMetadata) MarshalJSON() ([]byte, error) {
 func (o HelmChartMetadata) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["name"] = o.Name
+	if !IsNil(o.Alias) {
+		toSerialize["alias"] = o.Alias
+	}
 	toSerialize["version"] = o.Version
 	if !IsNil(o.AppVersion) {
 		toSerialize["appVersion"] = o.AppVersion
@@ -216,6 +252,7 @@ func (o *HelmChartMetadata) UnmarshalJSON(data []byte) (err error) {
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "name")
+		delete(additionalProperties, "alias")
 		delete(additionalProperties, "version")
 		delete(additionalProperties, "appVersion")
 		delete(additionalProperties, "dependencies")

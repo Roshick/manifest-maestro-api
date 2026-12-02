@@ -5,6 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Name** | **string** |  | 
+**Alias** | Pointer to **string** |  | [optional] 
 **Version** | **string** |  | 
 **AppVersion** | Pointer to **string** |  | [optional] 
 **Dependencies** | [**[]HelmChartMetadata**](HelmChartMetadata.md) |  | 
@@ -47,6 +48,31 @@ and a boolean to check if the value has been set.
 
 SetName sets Name field to given value.
 
+
+### GetAlias
+
+`func (o *HelmChartMetadata) GetAlias() string`
+
+GetAlias returns the Alias field if non-nil, zero value otherwise.
+
+### GetAliasOk
+
+`func (o *HelmChartMetadata) GetAliasOk() (*string, bool)`
+
+GetAliasOk returns a tuple with the Alias field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetAlias
+
+`func (o *HelmChartMetadata) SetAlias(v string)`
+
+SetAlias sets Alias field to given value.
+
+### HasAlias
+
+`func (o *HelmChartMetadata) HasAlias() bool`
+
+HasAlias returns a boolean if a field has been set.
 
 ### GetVersion
 
