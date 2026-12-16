@@ -21,8 +21,8 @@ var _ MappedNullable = &KustomizeRenderKustomizationAction{}
 
 // KustomizeRenderKustomizationAction struct for KustomizeRenderKustomizationAction
 type KustomizeRenderKustomizationAction struct {
-	Reference GitRepositoryPathReference `json:"reference"`
-	Parameters *KustomizeRenderParameters `json:"parameters,omitempty"`
+	Reference            GitRepositoryPathReference `json:"reference"`
+	Parameters           *KustomizeRenderParameters `json:"parameters,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -103,7 +103,7 @@ func (o *KustomizeRenderKustomizationAction) SetParameters(v KustomizeRenderPara
 }
 
 func (o KustomizeRenderKustomizationAction) MarshalJSON() ([]byte, error) {
-	toSerialize,err := o.ToMap()
+	toSerialize, err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -137,10 +137,10 @@ func (o *KustomizeRenderKustomizationAction) UnmarshalJSON(data []byte) (err err
 	err = json.Unmarshal(data, &allProperties)
 
 	if err != nil {
-		return err;
+		return err
 	}
 
-	for _, requiredProperty := range(requiredProperties) {
+	for _, requiredProperty := range requiredProperties {
 		if _, exists := allProperties[requiredProperty]; !exists {
 			return fmt.Errorf("no value given for required property %v", requiredProperty)
 		}
@@ -202,5 +202,3 @@ func (v *NullableKustomizeRenderKustomizationAction) UnmarshalJSON(src []byte) e
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-
-

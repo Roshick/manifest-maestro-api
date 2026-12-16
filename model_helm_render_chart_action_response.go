@@ -20,8 +20,8 @@ var _ MappedNullable = &HelmRenderChartActionResponse{}
 
 // HelmRenderChartActionResponse struct for HelmRenderChartActionResponse
 type HelmRenderChartActionResponse struct {
-	Manifests []Manifest `json:"manifests,omitempty"`
-	Metadata *HelmRenderMetadata `json:"metadata,omitempty"`
+	Manifests            []Manifest          `json:"manifests,omitempty"`
+	Metadata             *HelmRenderMetadata `json:"metadata,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -109,7 +109,7 @@ func (o *HelmRenderChartActionResponse) SetMetadata(v HelmRenderMetadata) {
 }
 
 func (o HelmRenderChartActionResponse) MarshalJSON() ([]byte, error) {
-	toSerialize,err := o.ToMap()
+	toSerialize, err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -189,5 +189,3 @@ func (v *NullableHelmRenderChartActionResponse) UnmarshalJSON(src []byte) error 
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-
-

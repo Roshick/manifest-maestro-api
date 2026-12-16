@@ -20,11 +20,11 @@ var _ MappedNullable = &Error{}
 
 // Error struct for Error
 type Error struct {
-	Type *string `json:"type,omitempty"`
-	Title *string `json:"title,omitempty"`
-	Status *float32 `json:"status,omitempty"`
-	Detail *string `json:"detail,omitempty"`
-	Instance *string `json:"instance,omitempty"`
+	Type                 *string  `json:"type,omitempty"`
+	Title                *string  `json:"title,omitempty"`
+	Status               *float32 `json:"status,omitempty"`
+	Detail               *string  `json:"detail,omitempty"`
+	Instance             *string  `json:"instance,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -208,7 +208,7 @@ func (o *Error) SetInstance(v string) {
 }
 
 func (o Error) MarshalJSON() ([]byte, error) {
-	toSerialize,err := o.ToMap()
+	toSerialize, err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -300,5 +300,3 @@ func (v *NullableError) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-
-

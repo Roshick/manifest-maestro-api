@@ -20,7 +20,7 @@ var _ MappedNullable = &KustomizeRenderKustomizationActionResponse{}
 
 // KustomizeRenderKustomizationActionResponse struct for KustomizeRenderKustomizationActionResponse
 type KustomizeRenderKustomizationActionResponse struct {
-	Manifests []Manifest `json:"manifests,omitempty"`
+	Manifests            []Manifest `json:"manifests,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -76,7 +76,7 @@ func (o *KustomizeRenderKustomizationActionResponse) SetManifests(v []Manifest) 
 }
 
 func (o KustomizeRenderKustomizationActionResponse) MarshalJSON() ([]byte, error) {
-	toSerialize,err := o.ToMap()
+	toSerialize, err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -152,5 +152,3 @@ func (v *NullableKustomizeRenderKustomizationActionResponse) UnmarshalJSON(src [
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-
-

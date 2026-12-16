@@ -21,9 +21,9 @@ var _ MappedNullable = &HelmChartRepositoryChartReference{}
 
 // HelmChartRepositoryChartReference struct for HelmChartRepositoryChartReference
 type HelmChartRepositoryChartReference struct {
-	RepositoryURL string `json:"repositoryURL"`
-	ChartName string `json:"chartName"`
-	ChartVersion *string `json:"chartVersion,omitempty"`
+	RepositoryURL        string  `json:"repositoryURL"`
+	ChartName            string  `json:"chartName"`
+	ChartVersion         *string `json:"chartVersion,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -129,7 +129,7 @@ func (o *HelmChartRepositoryChartReference) SetChartVersion(v string) {
 }
 
 func (o HelmChartRepositoryChartReference) MarshalJSON() ([]byte, error) {
-	toSerialize,err := o.ToMap()
+	toSerialize, err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -165,10 +165,10 @@ func (o *HelmChartRepositoryChartReference) UnmarshalJSON(data []byte) (err erro
 	err = json.Unmarshal(data, &allProperties)
 
 	if err != nil {
-		return err;
+		return err
 	}
 
-	for _, requiredProperty := range(requiredProperties) {
+	for _, requiredProperty := range requiredProperties {
 		if _, exists := allProperties[requiredProperty]; !exists {
 			return fmt.Errorf("no value given for required property %v", requiredProperty)
 		}
@@ -231,5 +231,3 @@ func (v *NullableHelmChartRepositoryChartReference) UnmarshalJSON(src []byte) er
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-
-

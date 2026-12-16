@@ -19,13 +19,12 @@ import (
 	"net/url"
 )
 
-
 // HelmAPIService HelmAPI service
 type HelmAPIService service
 
 type ApiPostHelmGetChartMetadataActionRequest struct {
-	ctx context.Context
-	ApiService *HelmAPIService
+	ctx                        context.Context
+	ApiService                 *HelmAPIService
 	helmGetChartMetadataAction *HelmGetChartMetadataAction
 }
 
@@ -45,24 +44,25 @@ Retrieves metadata of specific version of a chart contained in the given reposit
 
 Service needs read permission on given repository.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiPostHelmGetChartMetadataActionRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiPostHelmGetChartMetadataActionRequest
 */
 func (a *HelmAPIService) PostHelmGetChartMetadataAction(ctx context.Context) ApiPostHelmGetChartMetadataActionRequest {
 	return ApiPostHelmGetChartMetadataActionRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return HelmGetChartMetadataActionResponse
+//
+//	@return HelmGetChartMetadataActionResponse
 func (a *HelmAPIService) PostHelmGetChartMetadataActionExecute(r ApiPostHelmGetChartMetadataActionRequest) (*HelmGetChartMetadataActionResponse, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *HelmGetChartMetadataActionResponse
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *HelmGetChartMetadataActionResponse
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "HelmAPIService.PostHelmGetChartMetadataAction")
@@ -127,8 +127,8 @@ func (a *HelmAPIService) PostHelmGetChartMetadataActionExecute(r ApiPostHelmGetC
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 422 {
@@ -138,8 +138,8 @@ func (a *HelmAPIService) PostHelmGetChartMetadataActionExecute(r ApiPostHelmGetC
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 500 {
@@ -149,8 +149,8 @@ func (a *HelmAPIService) PostHelmGetChartMetadataActionExecute(r ApiPostHelmGetC
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 502 {
@@ -160,8 +160,8 @@ func (a *HelmAPIService) PostHelmGetChartMetadataActionExecute(r ApiPostHelmGetC
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -179,8 +179,8 @@ func (a *HelmAPIService) PostHelmGetChartMetadataActionExecute(r ApiPostHelmGetC
 }
 
 type ApiPostHelmRenderChartActionRequest struct {
-	ctx context.Context
-	ApiService *HelmAPIService
+	ctx                   context.Context
+	ApiService            *HelmAPIService
 	helmRenderChartAction *HelmRenderChartAction
 }
 
@@ -200,24 +200,25 @@ Renders Kubernetes manifests based on Helm chart provided in a repository.
 
 Service needs read permission on given repository.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiPostHelmRenderChartActionRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiPostHelmRenderChartActionRequest
 */
 func (a *HelmAPIService) PostHelmRenderChartAction(ctx context.Context) ApiPostHelmRenderChartActionRequest {
 	return ApiPostHelmRenderChartActionRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return HelmRenderChartActionResponse
+//
+//	@return HelmRenderChartActionResponse
 func (a *HelmAPIService) PostHelmRenderChartActionExecute(r ApiPostHelmRenderChartActionRequest) (*HelmRenderChartActionResponse, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *HelmRenderChartActionResponse
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *HelmRenderChartActionResponse
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "HelmAPIService.PostHelmRenderChartAction")
@@ -282,8 +283,8 @@ func (a *HelmAPIService) PostHelmRenderChartActionExecute(r ApiPostHelmRenderCha
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 422 {
@@ -293,8 +294,8 @@ func (a *HelmAPIService) PostHelmRenderChartActionExecute(r ApiPostHelmRenderCha
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 500 {
@@ -304,8 +305,8 @@ func (a *HelmAPIService) PostHelmRenderChartActionExecute(r ApiPostHelmRenderCha
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 502 {
@@ -315,8 +316,8 @@ func (a *HelmAPIService) PostHelmRenderChartActionExecute(r ApiPostHelmRenderCha
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
