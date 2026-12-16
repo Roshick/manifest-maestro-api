@@ -10,93 +10,11 @@ info:
     name: Copyright (c) 2025 Elias R.
     url: https://github.com/Roshick
   title: Manifest Maestro
-  version: v1.2.0
+  version: v1.3.0
 tags:
   - name: Helm
   - name: Kustomize
 paths:
-  /rest/api/v1/helm/actions/list-charts:
-    post:
-      summary: List all Helm Charts
-      description: |-
-        Lists all charts contained in the given repository.
-
-        Service needs read permission on given repository.
-      tags:
-        - Helm
-      operationId: postHelmListChartsAction
-      requestBody:
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/HelmListChartsAction'
-        required: true
-      responses:
-        "200":
-          content:
-            '*/*':
-              schema:
-                $ref: '#/components/schemas/HelmListChartsActionResponse'
-          description: Success
-        "400":
-          content:
-            '*/*':
-              schema:
-                $ref: '#/components/schemas/Error'
-          description: Bad request
-        "500":
-          content:
-            '*/*':
-              schema:
-                $ref: '#/components/schemas/Error'
-          description: Internal server error
-        "502":
-          content:
-            '*/*':
-              schema:
-                $ref: '#/components/schemas/Error'
-          description: Upstream failed to respond
-  /rest/api/v1/helm/actions/list-chart-versions:
-    post:
-      summary: List all versions of a Helm Chart
-      description: |-
-        Lists all versions of a chart contained in the given repository.
-
-        Service needs read permission on given repository.
-      tags:
-        - Helm
-      operationId: postHelmListChartVersionsAction
-      requestBody:
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/HelmListChartVersionsAction'
-        required: true
-      responses:
-        "200":
-          content:
-            '*/*':
-              schema:
-                $ref: '#/components/schemas/HelmListChartVersionsAction'
-          description: Success
-        "400":
-          content:
-            '*/*':
-              schema:
-                $ref: '#/components/schemas/Error'
-          description: Bad request
-        "500":
-          content:
-            '*/*':
-              schema:
-                $ref: '#/components/schemas/Error'
-          description: Internal server error
-        "502":
-          content:
-            '*/*':
-              schema:
-                $ref: '#/components/schemas/Error'
-          description: Upstream failed to respond
   /rest/api/v1/helm/actions/get-chart-metadata:
     post:
       summary: Get Helm Chart Metadata
@@ -253,36 +171,6 @@ components:
           type: string
         instance:
           type: string
-    HelmListChartsAction:
-      type: object
-      properties:
-        reference:
-          $ref: '#/components/schemas/HelmRepositoryReference'
-      required:
-        - reference
-    HelmListChartsActionResponse:
-      type: object
-      properties:
-        items:
-          type: array
-          items:
-            type: string
-      required:
-        - items
-    HelmListChartVersionsAction:
-      type: object
-      properties:
-        reference:
-          $ref: '#/components/schemas/HelmChartReference'
-      required:
-        - reference
-    HelmListChartVersionsActionResponse:
-      type: object
-      properties:
-        items:
-          type: array
-          items:
-            type: string
       required:
         - items
     HelmGetChartMetadataAction:
@@ -333,25 +221,6 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/Manifest'
-    HelmListChartsItem:
-      type: object
-      properties:
-        name:
-          type: string
-        versions:
-          items:
-            $ref: '#/components/schemas/HelmListChartsItemVersion'
-          type: array
-      required:
-        - name
-        - versions
-    HelmListChartsItemVersion:
-      type: object
-      properties:
-        version:
-          type: string
-      required:
-        - version
     HelmRepositoryReference:
       oneOf:
         - $ref: '#/components/schemas/HelmChartRepositoryReference'

@@ -14,12 +14,6 @@ docs/HelmChartRepositoryChartReference.md
 docs/HelmChartRepositoryReference.md
 docs/HelmGetChartMetadataAction.md
 docs/HelmGetChartMetadataActionResponse.md
-docs/HelmListChartVersionsAction.md
-docs/HelmListChartVersionsActionResponse.md
-docs/HelmListChartsAction.md
-docs/HelmListChartsActionResponse.md
-docs/HelmListChartsItem.md
-docs/HelmListChartsItemVersion.md
 docs/HelmRenderChartAction.md
 docs/HelmRenderChartActionResponse.md
 docs/HelmRenderMetadata.md
@@ -42,12 +36,6 @@ model_helm_chart_repository_chart_reference.go
 model_helm_chart_repository_reference.go
 model_helm_get_chart_metadata_action.go
 model_helm_get_chart_metadata_action_response.go
-model_helm_list_chart_versions_action.go
-model_helm_list_chart_versions_action_response.go
-model_helm_list_charts_action.go
-model_helm_list_charts_action_response.go
-model_helm_list_charts_item.go
-model_helm_list_charts_item_version.go
 model_helm_render_chart_action.go
 model_helm_render_chart_action_response.go
 model_helm_render_metadata.go
