@@ -19,7 +19,7 @@ import (
 
 // HelmRepositoryReference - struct for HelmRepositoryReference
 type HelmRepositoryReference struct {
-	GitRepositoryReference *GitRepositoryReference
+	GitRepositoryReference       *GitRepositoryReference
 	HelmChartRepositoryReference *HelmChartRepositoryReference
 }
 
@@ -36,7 +36,6 @@ func HelmChartRepositoryReferenceAsHelmRepositoryReference(v *HelmChartRepositor
 		HelmChartRepositoryReference: v,
 	}
 }
-
 
 // Unmarshal JSON data into one of the pointers in the struct
 func (dst *HelmRepositoryReference) UnmarshalJSON(data []byte) error {
@@ -85,16 +84,16 @@ func (dst *HelmRepositoryReference) UnmarshalJSON(data []byte) error {
 	} else if match == 1 {
 		return nil // exactly one match
 	} else { // no match
-        if err != nil {
-            return fmt.Errorf("data failed to match schemas in oneOf(HelmRepositoryReference): %v", err)
-        } else {
-            return fmt.Errorf("data failed to match schemas in oneOf(HelmRepositoryReference)")
-        }
-        if err != nil {
-            return fmt.Errorf("data failed to match schemas in oneOf(HelmRepositoryReference): %v", err)
-        } else {
-            return fmt.Errorf("data failed to match schemas in oneOf(HelmRepositoryReference)")
-        }
+		if err != nil {
+			return fmt.Errorf("data failed to match schemas in oneOf(HelmRepositoryReference): %v", err)
+		} else {
+			return fmt.Errorf("data failed to match schemas in oneOf(HelmRepositoryReference)")
+		}
+		if err != nil {
+			return fmt.Errorf("data failed to match schemas in oneOf(HelmRepositoryReference): %v", err)
+		} else {
+			return fmt.Errorf("data failed to match schemas in oneOf(HelmRepositoryReference)")
+		}
 	}
 }
 
@@ -112,7 +111,7 @@ func (src HelmRepositoryReference) MarshalJSON() ([]byte, error) {
 }
 
 // Get the actual instance
-func (obj *HelmRepositoryReference) GetActualInstance() (interface{}) {
+func (obj *HelmRepositoryReference) GetActualInstance() interface{} {
 	if obj == nil {
 		return nil
 	}
@@ -129,7 +128,7 @@ func (obj *HelmRepositoryReference) GetActualInstance() (interface{}) {
 }
 
 // Get the actual instance value
-func (obj HelmRepositoryReference) GetActualInstanceValue() (interface{}) {
+func (obj HelmRepositoryReference) GetActualInstanceValue() interface{} {
 	if obj.GitRepositoryReference != nil {
 		return *obj.GitRepositoryReference
 	}
@@ -177,5 +176,3 @@ func (v *NullableHelmRepositoryReference) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-
-

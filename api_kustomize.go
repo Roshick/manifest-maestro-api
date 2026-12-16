@@ -19,13 +19,12 @@ import (
 	"net/url"
 )
 
-
 // KustomizeAPIService KustomizeAPI service
 type KustomizeAPIService service
 
 type ApiPostKustomizeRenderKustomizationActionRequest struct {
-	ctx context.Context
-	ApiService *KustomizeAPIService
+	ctx                                context.Context
+	ApiService                         *KustomizeAPIService
 	kustomizeRenderKustomizationAction *KustomizeRenderKustomizationAction
 }
 
@@ -45,24 +44,25 @@ Renders Kubernetes manifests based on Kustomize Kustomization provided in reposi
 
 Service needs read permission on given repository.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiPostKustomizeRenderKustomizationActionRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiPostKustomizeRenderKustomizationActionRequest
 */
 func (a *KustomizeAPIService) PostKustomizeRenderKustomizationAction(ctx context.Context) ApiPostKustomizeRenderKustomizationActionRequest {
 	return ApiPostKustomizeRenderKustomizationActionRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return KustomizeRenderKustomizationActionResponse
+//
+//	@return KustomizeRenderKustomizationActionResponse
 func (a *KustomizeAPIService) PostKustomizeRenderKustomizationActionExecute(r ApiPostKustomizeRenderKustomizationActionRequest) (*KustomizeRenderKustomizationActionResponse, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *KustomizeRenderKustomizationActionResponse
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *KustomizeRenderKustomizationActionResponse
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "KustomizeAPIService.PostKustomizeRenderKustomizationAction")
@@ -127,8 +127,8 @@ func (a *KustomizeAPIService) PostKustomizeRenderKustomizationActionExecute(r Ap
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 422 {
@@ -138,8 +138,8 @@ func (a *KustomizeAPIService) PostKustomizeRenderKustomizationActionExecute(r Ap
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 500 {
@@ -149,8 +149,8 @@ func (a *KustomizeAPIService) PostKustomizeRenderKustomizationActionExecute(r Ap
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 502 {
@@ -160,8 +160,8 @@ func (a *KustomizeAPIService) PostKustomizeRenderKustomizationActionExecute(r Ap
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}

@@ -21,13 +21,13 @@ var _ MappedNullable = &HelmRenderMetadata{}
 
 // HelmRenderMetadata struct for HelmRenderMetadata
 type HelmRenderMetadata struct {
-	ReleaseName string `json:"releaseName"`
-	Namespace string `json:"namespace"`
-	ApiVersions []string `json:"apiVersions"`
-	KubeVersion string `json:"kubeVersion"`
-	HelmVersion string `json:"helmVersion"`
-	MergedValues map[string]interface{} `json:"mergedValues"`
-	ChartMetadata HelmChartMetadata `json:"chartMetadata"`
+	ReleaseName          string                 `json:"releaseName"`
+	Namespace            string                 `json:"namespace"`
+	ApiVersions          []string               `json:"apiVersions"`
+	KubeVersion          string                 `json:"kubeVersion"`
+	HelmVersion          string                 `json:"helmVersion"`
+	MergedValues         map[string]interface{} `json:"mergedValues"`
+	ChartMetadata        HelmChartMetadata      `json:"chartMetadata"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -226,7 +226,7 @@ func (o *HelmRenderMetadata) SetChartMetadata(v HelmChartMetadata) {
 }
 
 func (o HelmRenderMetadata) MarshalJSON() ([]byte, error) {
-	toSerialize,err := o.ToMap()
+	toSerialize, err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -269,10 +269,10 @@ func (o *HelmRenderMetadata) UnmarshalJSON(data []byte) (err error) {
 	err = json.Unmarshal(data, &allProperties)
 
 	if err != nil {
-		return err;
+		return err
 	}
 
-	for _, requiredProperty := range(requiredProperties) {
+	for _, requiredProperty := range requiredProperties {
 		if _, exists := allProperties[requiredProperty]; !exists {
 			return fmt.Errorf("no value given for required property %v", requiredProperty)
 		}
@@ -339,5 +339,3 @@ func (v *NullableHelmRenderMetadata) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-
-

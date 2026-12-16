@@ -20,20 +20,20 @@ var _ MappedNullable = &HelmRenderParameters{}
 
 // HelmRenderParameters struct for HelmRenderParameters
 type HelmRenderParameters struct {
-	ReleaseName *string `json:"releaseName,omitempty"`
-	Namespace *string `json:"namespace,omitempty"`
-	KubeVersion *string `json:"kubeVersion,omitempty"`
-	ApiVersions []string `json:"apiVersions,omitempty"`
-	ValueFiles []string `json:"valueFiles,omitempty"`
-	Values *map[string]string `json:"values,omitempty"`
-	ValuesFlat []string `json:"valuesFlat,omitempty"`
-	StringValues *map[string]string `json:"stringValues,omitempty"`
-	StringValuesFlat []string `json:"stringValuesFlat,omitempty"`
-	ComplexValues map[string]interface{} `json:"complexValues,omitempty"`
-	IncludeCRDs *bool `json:"includeCRDs,omitempty"`
-	IncludeHooks *bool `json:"includeHooks,omitempty"`
-	IgnoreMissingValueFiles *bool `json:"ignoreMissingValueFiles,omitempty"`
-	AdditionalProperties map[string]interface{}
+	ReleaseName             *string                `json:"releaseName,omitempty"`
+	Namespace               *string                `json:"namespace,omitempty"`
+	KubeVersion             *string                `json:"kubeVersion,omitempty"`
+	ApiVersions             []string               `json:"apiVersions,omitempty"`
+	ValueFiles              []string               `json:"valueFiles,omitempty"`
+	Values                  *map[string]string     `json:"values,omitempty"`
+	ValuesFlat              []string               `json:"valuesFlat,omitempty"`
+	StringValues            *map[string]string     `json:"stringValues,omitempty"`
+	StringValuesFlat        []string               `json:"stringValuesFlat,omitempty"`
+	ComplexValues           map[string]interface{} `json:"complexValues,omitempty"`
+	IncludeCRDs             *bool                  `json:"includeCRDs,omitempty"`
+	IncludeHooks            *bool                  `json:"includeHooks,omitempty"`
+	IgnoreMissingValueFiles *bool                  `json:"ignoreMissingValueFiles,omitempty"`
+	AdditionalProperties    map[string]interface{}
 }
 
 type _HelmRenderParameters HelmRenderParameters
@@ -484,7 +484,7 @@ func (o *HelmRenderParameters) SetIgnoreMissingValueFiles(v bool) {
 }
 
 func (o HelmRenderParameters) MarshalJSON() ([]byte, error) {
-	toSerialize,err := o.ToMap()
+	toSerialize, err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -608,5 +608,3 @@ func (v *NullableHelmRenderParameters) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-
-
