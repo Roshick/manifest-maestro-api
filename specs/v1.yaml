@@ -1,4 +1,8 @@
-openapi: 3.0.3
+openapi: 3.1.0
+security: []
+servers:
+  - url: /
+    description: Same host the API is served from
 info:
   contact:
     email: e.rieb@posteo.de
@@ -13,7 +17,9 @@ info:
   version: v1.3.0
 tags:
   - name: Helm
+    description: Helm chart metadata and rendering actions
   - name: Kustomize
+    description: Kustomization rendering actions
 paths:
   /rest/api/v1/helm/actions/get-chart-metadata:
     post:
@@ -34,31 +40,31 @@ paths:
       responses:
         "200":
           content:
-            '*/*':
+            application/json:
               schema:
                 $ref: '#/components/schemas/HelmGetChartMetadataActionResponse'
           description: Success
         "400":
           content:
-            '*/*':
+            application/json:
               schema:
                 $ref: '#/components/schemas/Error'
           description: Bad request
         "422":
           content:
-            '*/*':
+            application/json:
               schema:
                 $ref: '#/components/schemas/Error'
           description: Repository is in an unprocessable state
         "500":
           content:
-            '*/*':
+            application/json:
               schema:
                 $ref: '#/components/schemas/Error'
           description: Internal server error
         "502":
           content:
-            '*/*':
+            application/json:
               schema:
                 $ref: '#/components/schemas/Error'
           description: Upstream failed to respond
@@ -81,31 +87,31 @@ paths:
       responses:
         "200":
           content:
-            '*/*':
+            application/json:
               schema:
                 $ref: '#/components/schemas/HelmRenderChartActionResponse'
           description: Success
         "400":
           content:
-            '*/*':
+            application/json:
               schema:
                 $ref: '#/components/schemas/Error'
           description: Bad request
         "422":
           content:
-            '*/*':
+            application/json:
               schema:
                 $ref: '#/components/schemas/Error'
           description: Repository is in an unprocessable state
         "500":
           content:
-            '*/*':
+            application/json:
               schema:
                 $ref: '#/components/schemas/Error'
           description: Internal server error
         "502":
           content:
-            '*/*':
+            application/json:
               schema:
                 $ref: '#/components/schemas/Error'
           description: Upstream failed to respond
@@ -128,31 +134,31 @@ paths:
       responses:
         "200":
           content:
-            '*/*':
+            application/json:
               schema:
                 $ref: '#/components/schemas/KustomizeRenderKustomizationActionResponse'
           description: Success
         "400":
           content:
-            '*/*':
+            application/json:
               schema:
                 $ref: '#/components/schemas/Error'
           description: Bad request
         "422":
           content:
-            '*/*':
+            application/json:
               schema:
                 $ref: '#/components/schemas/Error'
           description: Repository is in an unprocessable state
         "500":
           content:
-            '*/*':
+            application/json:
               schema:
                 $ref: '#/components/schemas/Error'
           description: Internal server error
         "502":
           content:
-            '*/*':
+            application/json:
               schema:
                 $ref: '#/components/schemas/Error'
           description: Upstream failed to respond
@@ -172,7 +178,7 @@ components:
         instance:
           type: string
       required:
-        - items
+        - title
     HelmGetChartMetadataAction:
       type: object
       properties:
@@ -185,6 +191,7 @@ components:
       properties:
         defaultValues:
           type: object
+          additionalProperties: true
       required:
         - defaultValues
     HelmRenderChartAction:
@@ -221,10 +228,6 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/Manifest'
-    HelmRepositoryReference:
-      oneOf:
-        - $ref: '#/components/schemas/HelmChartRepositoryReference'
-        - $ref: '#/components/schemas/GitRepositoryReference'
     HelmChartRepositoryReference:
       type: object
       properties:
@@ -272,6 +275,7 @@ components:
           type: string
         content:
           type: object
+          additionalProperties: true
       required:
         - content
     HelmChartMetadata:
@@ -310,6 +314,7 @@ components:
           type: string
         mergedValues:
           type: object
+          additionalProperties: true
         chartMetadata:
           $ref: '#/components/schemas/HelmChartMetadata'
       required:
@@ -338,6 +343,7 @@ components:
             type: string
           type: array
         values:
+          type: object
           additionalProperties:
             type: string
         valuesFlat:
@@ -345,6 +351,7 @@ components:
             type: string
           type: array
         stringValues:
+          type: object
           additionalProperties:
             type: string
         stringValuesFlat:
@@ -353,6 +360,7 @@ components:
           type: array
         complexValues:
           type: object
+          additionalProperties: true
         includeCRDs:
           default: true
           type: boolean

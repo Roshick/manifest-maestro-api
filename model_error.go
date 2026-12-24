@@ -13,6 +13,7 @@ package openapi
 
 import (
 	"encoding/json"
+	"fmt"
 )
 
 // checks if the Error type satisfies the MappedNullable interface at compile time
@@ -21,7 +22,7 @@ var _ MappedNullable = &Error{}
 // Error struct for Error
 type Error struct {
 	Type                 *string  `json:"type,omitempty"`
-	Title                *string  `json:"title,omitempty"`
+	Title                string   `json:"title"`
 	Status               *float32 `json:"status,omitempty"`
 	Detail               *string  `json:"detail,omitempty"`
 	Instance             *string  `json:"instance,omitempty"`
@@ -34,8 +35,9 @@ type _Error Error
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewError() *Error {
+func NewError(title string) *Error {
 	this := Error{}
+	this.Title = title
 	return &this
 }
 
@@ -79,36 +81,28 @@ func (o *Error) SetType(v string) {
 	o.Type = &v
 }
 
-// GetTitle returns the Title field value if set, zero value otherwise.
+// GetTitle returns the Title field value
 func (o *Error) GetTitle() string {
-	if o == nil || IsNil(o.Title) {
+	if o == nil {
 		var ret string
 		return ret
 	}
-	return *o.Title
+
+	return o.Title
 }
 
-// GetTitleOk returns a tuple with the Title field value if set, nil otherwise
+// GetTitleOk returns a tuple with the Title field value
 // and a boolean to check if the value has been set.
 func (o *Error) GetTitleOk() (*string, bool) {
-	if o == nil || IsNil(o.Title) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Title, true
+	return &o.Title, true
 }
 
-// HasTitle returns a boolean if a field has been set.
-func (o *Error) HasTitle() bool {
-	if o != nil && !IsNil(o.Title) {
-		return true
-	}
-
-	return false
-}
-
-// SetTitle gets a reference to the given string and assigns it to the Title field.
+// SetTitle sets field value
 func (o *Error) SetTitle(v string) {
-	o.Title = &v
+	o.Title = v
 }
 
 // GetStatus returns the Status field value if set, zero value otherwise.
@@ -220,9 +214,7 @@ func (o Error) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Type) {
 		toSerialize["type"] = o.Type
 	}
-	if !IsNil(o.Title) {
-		toSerialize["title"] = o.Title
-	}
+	toSerialize["title"] = o.Title
 	if !IsNil(o.Status) {
 		toSerialize["status"] = o.Status
 	}
@@ -241,6 +233,27 @@ func (o Error) ToMap() (map[string]interface{}, error) {
 }
 
 func (o *Error) UnmarshalJSON(data []byte) (err error) {
+	// This validates that all required properties are included in the JSON object
+	// by unmarshalling the object into a generic map with string keys and checking
+	// that every required field exists as a key in the generic map.
+	requiredProperties := []string{
+		"title",
+	}
+
+	allProperties := make(map[string]interface{})
+
+	err = json.Unmarshal(data, &allProperties)
+
+	if err != nil {
+		return err
+	}
+
+	for _, requiredProperty := range requiredProperties {
+		if _, exists := allProperties[requiredProperty]; !exists {
+			return fmt.Errorf("no value given for required property %v", requiredProperty)
+		}
+	}
+
 	varError := _Error{}
 
 	err = json.Unmarshal(data, &varError)

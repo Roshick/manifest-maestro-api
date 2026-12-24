@@ -12,6 +12,10 @@ run = 'out="$(gofmt -l .)"; if [ -n "$out" ]; then echo "$out"; gofmt -d .; exit
 description = "Run vet + unit tests (mirrors CI)"
 run = "go vet -unreachable=false ./... && go test ./..."
 
+[tasks.lint-spec]
+description = "Validate the OpenAPI spec (3.1 / JSON Schema 2020-12 compliance)"
+run = "pnpm exec redocly lint specs/v1.yaml"
+
 [tasks.api]
 description = "Regenerate the OpenAPI client (mirrors the package.json 'api' script)"
 run = "pnpm run api"

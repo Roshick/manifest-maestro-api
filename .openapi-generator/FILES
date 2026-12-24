@@ -18,7 +18,6 @@ docs/HelmRenderChartAction.md
 docs/HelmRenderChartActionResponse.md
 docs/HelmRenderMetadata.md
 docs/HelmRenderParameters.md
-docs/HelmRepositoryReference.md
 docs/KustomizeAPI.md
 docs/KustomizeManifestInjection.md
 docs/KustomizeRenderKustomizationAction.md
@@ -40,7 +39,6 @@ model_helm_render_chart_action.go
 model_helm_render_chart_action_response.go
 model_helm_render_metadata.go
 model_helm_render_parameters.go
-model_helm_repository_reference.go
 model_kustomize_manifest_injection.go
 model_kustomize_render_kustomization_action.go
 model_kustomize_render_kustomization_action_response.go

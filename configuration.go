@@ -92,7 +92,7 @@ func NewConfiguration() *Configuration {
 		Servers: ServerConfigurations{
 			{
 				URL:         "",
-				Description: "No description provided",
+				Description: "Same host the API is served from",
 			},
 		},
 		OperationServers: map[string]ServerConfigurations{},
