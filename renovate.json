@@ -1,5 +1,5 @@
 {
-  "platformAutomerge": false,
+  "platformAutomerge": true,
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
     "config:recommended",
@@ -16,6 +16,13 @@
         "node"
       ],
       "minimumReleaseAge": "3 days"
+    },
+    {
+      "description": "mise.toml toolchains (go/java/node/pnpm) stay tracked but are never automerged: a toolchain bump needs a local `mise install` sanity check. Note for java: Renovate resolves it from adoptium.net and can propose strings mise cannot install (e.g. '25.0.5+100000002.0.LTS'); `mise ls-remote java` shows only backend-qualified builds, so verify a java PR against that list and against a real `mise install` before merging.",
+      "matchFileNames": [
+        "mise.toml"
+      ],
+      "automerge": false
     }
   ],
   "postUpdateOptions": [
