@@ -21,5 +21,5 @@ description = "Regenerate the OpenAPI client (mirrors the package.json 'api' scr
 run = "pnpm run api"
 
 [tasks.codegen-check]
-description = "Regenerate + gofmt and fail if anything changed (mirrors CI codegen check)"
-run = 'pnpm install --frozen-lockfile && pnpm run api && gofmt -w . && if [ -n "$(git status --porcelain)" ]; then git status --short; git diff; exit 1; fi'
+description = "Regenerate + gofmt + go mod tidy and fail if anything changed (mirrors CI codegen check)"
+run = 'pnpm install --frozen-lockfile && pnpm run api && gofmt -w . && go mod tidy && if [ -n "$(git status --porcelain)" ]; then git status --short; git diff; exit 1; fi'

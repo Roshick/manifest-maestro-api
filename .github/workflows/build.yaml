@@ -53,13 +53,15 @@ jobs:
         run: mise run api
       - name: Format
         run: mise exec -- gofmt -w .
+      - name: Tidy modules
+        run: mise exec -- go mod tidy
       - name: Check for codegen drift
         run: |
           if [ -n "$(git status --porcelain)" ]; then
             echo "The committed client is out of date with the OpenAPI spec."
             echo "Regenerate and commit the result:"
             echo
-            echo "  mise run api && mise exec -- gofmt -w . && git add -A && git commit"
+            echo "  mise run api && mise exec -- gofmt -w . && go mod tidy && git add -A && git commit"
             echo
             git status --short
             git diff
