@@ -86,14 +86,9 @@ func (dst *HelmChartReference) UnmarshalJSON(data []byte) error {
 	} else { // no match
 		if err != nil {
 			return fmt.Errorf("data failed to match schemas in oneOf(HelmChartReference): %v", err)
-		} else {
-			return fmt.Errorf("data failed to match schemas in oneOf(HelmChartReference)")
 		}
-		if err != nil {
-			return fmt.Errorf("data failed to match schemas in oneOf(HelmChartReference): %v", err)
-		} else {
-			return fmt.Errorf("data failed to match schemas in oneOf(HelmChartReference)")
-		}
+
+		return fmt.Errorf("data failed to match schemas in oneOf(HelmChartReference)")
 	}
 }
 

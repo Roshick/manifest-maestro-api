@@ -27,6 +27,32 @@ jobs:
             gofmt -d .
             exit 1
           fi
+  codegen:
+    name: 🛠️ Codegen check
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: jdx/mise-action@c722c743dbd892aaee8cd40b27c07c71f159aa28 # v5.7.0
+      - name: Install dependencies
+        run: mise exec -- pnpm install --frozen-lockfile
+      - name: Regenerate client
+        run: mise run api
+      - name: Format
+        run: mise exec -- gofmt -w .
+      - name: Check for codegen drift
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            echo "The committed client is out of date with the OpenAPI spec."
+            echo "Regenerate and commit the result:"
+            echo
+            echo "  mise run api && mise exec -- gofmt -w . && git add -A && git commit"
+            echo
+            git status --short
+            git diff
+            exit 1
+          fi
   test:
     name: 🧪 Test
     runs-on: ubuntu-latest

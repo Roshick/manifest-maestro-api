@@ -195,7 +195,7 @@ components:
       type: object
     HelmGetChartMetadataActionResponse:
       example:
-        defaultValues: "{}"
+        defaultValues: {}
       properties:
         defaultValues:
           type: object
@@ -228,7 +228,7 @@ components:
           stringValuesFlat:
           - stringValuesFlat
           - stringValuesFlat
-          complexValues: "{}"
+          complexValues: {}
           includeCRDs: true
           includeHooks: true
           ignoreMissingValueFiles: false
@@ -244,9 +244,9 @@ components:
       example:
         manifests:
         - source: source
-          content: "{}"
+          content: {}
         - source: source
-          content: "{}"
+          content: {}
         metadata:
           releaseName: releaseName
           namespace: namespace
@@ -255,7 +255,7 @@ components:
           - apiVersions
           kubeVersion: kubeVersion
           helmVersion: helmVersion
-          mergedValues: "{}"
+          mergedValues: {}
           chartMetadata:
             name: name
             alias: alias
@@ -283,15 +283,15 @@ components:
           - fileName: fileName
             manifests:
             - source: source
-              content: "{}"
+              content: {}
             - source: source
-              content: "{}"
+              content: {}
           - fileName: fileName
             manifests:
             - source: source
-              content: "{}"
+              content: {}
             - source: source
-              content: "{}"
+              content: {}
       properties:
         reference:
           $ref: "#/components/schemas/GitRepositoryPathReference"
@@ -304,9 +304,9 @@ components:
       example:
         manifests:
         - source: source
-          content: "{}"
+          content: {}
         - source: source
-          content: "{}"
+          content: {}
       properties:
         manifests:
           items:
@@ -367,7 +367,7 @@ components:
     Manifest:
       example:
         source: source
-        content: "{}"
+        content: {}
       properties:
         source:
           type: string
@@ -412,7 +412,7 @@ components:
         - apiVersions
         kubeVersion: kubeVersion
         helmVersion: helmVersion
-        mergedValues: "{}"
+        mergedValues: {}
         chartMetadata:
           name: name
           alias: alias
@@ -468,7 +468,7 @@ components:
         stringValuesFlat:
         - stringValuesFlat
         - stringValuesFlat
-        complexValues: "{}"
+        complexValues: {}
         includeCRDs: true
         includeHooks: true
         ignoreMissingValueFiles: false
@@ -521,15 +521,15 @@ components:
         - fileName: fileName
           manifests:
           - source: source
-            content: "{}"
+            content: {}
           - source: source
-            content: "{}"
+            content: {}
         - fileName: fileName
           manifests:
           - source: source
-            content: "{}"
+            content: {}
           - source: source
-            content: "{}"
+            content: {}
       properties:
         manifestInjections:
           items:
@@ -541,9 +541,9 @@ components:
         fileName: fileName
         manifests:
         - source: source
-          content: "{}"
+          content: {}
         - source: source
-          content: "{}"
+          content: {}
       properties:
         fileName:
           type: string

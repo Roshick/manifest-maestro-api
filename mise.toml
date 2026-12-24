@@ -1,5 +1,7 @@
 [tools]
 go = "1.27.5"
+java = "25.0.5.1"
+node = "26.15.1"
 pnpm = "12.30.1"
 
 [tasks.fmt]
@@ -13,3 +15,7 @@ run = "go vet -unreachable=false ./... && go test ./..."
 [tasks.api]
 description = "Regenerate the OpenAPI client (mirrors the package.json 'api' script)"
 run = "pnpm run api"
+
+[tasks.codegen-check]
+description = "Regenerate + gofmt and fail if anything changed (mirrors CI codegen check)"
+run = 'pnpm install --frozen-lockfile && pnpm run api && gofmt -w . && if [ -n "$(git status --porcelain)" ]; then git status --short; git diff; exit 1; fi'
