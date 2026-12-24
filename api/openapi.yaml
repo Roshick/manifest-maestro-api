@@ -12,10 +12,13 @@ info:
   title: Manifest Maestro
   version: v1.3.0
 servers:
-- url: /
+- description: Same host the API is served from
+  url: /
 tags:
-- name: Helm
-- name: Kustomize
+- description: Helm chart metadata and rendering actions
+  name: Helm
+- description: Kustomization rendering actions
+  name: Kustomize
 paths:
   /rest/api/v1/helm/actions/get-chart-metadata:
     post:
@@ -320,10 +323,6 @@ components:
             $ref: "#/components/schemas/Manifest"
           type: array
           default: null
-    HelmRepositoryReference:
-      oneOf:
-      - $ref: "#/components/schemas/HelmChartRepositoryReference"
-      - $ref: "#/components/schemas/GitRepositoryReference"
     HelmChartRepositoryReference:
       properties:
         repositoryURL:
