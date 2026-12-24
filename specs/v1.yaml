@@ -1,4 +1,8 @@
 openapi: 3.1.0
+security: []
+servers:
+  - url: /
+    description: Same host the API is served from
 info:
   contact:
     email: e.rieb@posteo.de
@@ -13,7 +17,9 @@ info:
   version: v1.3.0
 tags:
   - name: Helm
+    description: Helm chart metadata and rendering actions
   - name: Kustomize
+    description: Kustomization rendering actions
 paths:
   /rest/api/v1/helm/actions/get-chart-metadata:
     post:
@@ -222,10 +228,6 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/Manifest'
-    HelmRepositoryReference:
-      oneOf:
-        - $ref: '#/components/schemas/HelmChartRepositoryReference'
-        - $ref: '#/components/schemas/GitRepositoryReference'
     HelmChartRepositoryReference:
       type: object
       properties:

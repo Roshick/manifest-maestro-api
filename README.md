@@ -92,7 +92,6 @@ Class | Method | HTTP request | Description
  - [HelmRenderChartActionResponse](docs/HelmRenderChartActionResponse.md)
  - [HelmRenderMetadata](docs/HelmRenderMetadata.md)
  - [HelmRenderParameters](docs/HelmRenderParameters.md)
- - [HelmRepositoryReference](docs/HelmRepositoryReference.md)
  - [KustomizeManifestInjection](docs/KustomizeManifestInjection.md)
  - [KustomizeRenderKustomizationAction](docs/KustomizeRenderKustomizationAction.md)
  - [KustomizeRenderKustomizationActionResponse](docs/KustomizeRenderKustomizationActionResponse.md)
