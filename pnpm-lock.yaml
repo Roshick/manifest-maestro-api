@@ -188,6 +188,9 @@ importers:
       '@openapitools/openapi-generator-cli':
         specifier: ^2.0.0
         version: 2.44.1(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2)
+      '@redocly/cli':
+        specifier: ^2.98.0
+        version: 2.98.0
 
 packages:
 
@@ -259,6 +262,11 @@ packages:
   '@openapitools/openapi-generator-cli@2.44.1':
     resolution: {integrity: sha512-EtYxT+xbahnK/tKTod6CSn/k8NZtHsU1AVv3J4an1/F69fvMiGM9fVyZIK/ByiQMMO2Pmq4TkMrsCgyBVx8STQ==}
     engines: {node: '>=22.0.0'}
+    hasBin: true
+
+  '@redocly/cli@2.98.0':
+    resolution: {integrity: sha512-06PxK6szK4CGsiy9xQbju5EGxvVl4mUsiOkmiLzjsE8zEk9Qq5NP1B9TN8nMad0R0bsA02jTvZJt5I8Z/4BXrA==}
+    engines: {node: '>=22.13.0', npm: '>=10'}
     hasBin: true
 
   '@tokenizer/inflate@0.4.1':
@@ -890,6 +898,8 @@ snapshots:
       - encoding
       - kerberos
       - supports-color
+
+  '@redocly/cli@2.98.0': {}
 
   '@tokenizer/inflate@0.4.1(supports-color@10.2.2)':
     dependencies:

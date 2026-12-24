@@ -27,6 +27,18 @@ jobs:
             gofmt -d .
             exit 1
           fi
+  spec-lint:
+    name: 📜 Spec lint
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: jdx/mise-action@c722c743dbd892aaee8cd40b27c07c71f159aa28 # v5.7.0
+      - name: Install dependencies
+        run: mise exec -- pnpm install --frozen-lockfile
+      - name: Validate OpenAPI spec (3.1)
+        run: mise run lint-spec
   codegen:
     name: 🛠️ Codegen check
     runs-on: ubuntu-latest

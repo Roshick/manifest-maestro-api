@@ -4,13 +4,15 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "api": "rm -rf ./node-dist; [ -f .openapi-generator/FILES ] && xargs -a .openapi-generator/FILES rm -f; openapi-generator-cli generate"
+    "api": "rm -rf ./node-dist; [ -f .openapi-generator/FILES ] && xargs -a .openapi-generator/FILES rm -f; openapi-generator-cli generate",
+    "lint-spec": "redocly lint specs/v1.yaml"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "packageManager": "pnpm@12.30.1",
   "devDependencies": {
-    "@openapitools/openapi-generator-cli": "^2.0.0"
+    "@openapitools/openapi-generator-cli": "^2.0.0",
+    "@redocly/cli": "^2.98.0"
   }
 }
