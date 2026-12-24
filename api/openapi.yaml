@@ -1,4 +1,4 @@
-openapi: 3.0.3
+openapi: 3.1.0
 info:
   contact:
     email: e.rieb@posteo.de
@@ -33,31 +33,31 @@ paths:
       responses:
         "200":
           content:
-            '*/*':
+            application/json:
               schema:
                 $ref: "#/components/schemas/HelmGetChartMetadataActionResponse"
           description: Success
         "400":
           content:
-            '*/*':
+            application/json:
               schema:
                 $ref: "#/components/schemas/Error"
           description: Bad request
         "422":
           content:
-            '*/*':
+            application/json:
               schema:
                 $ref: "#/components/schemas/Error"
           description: Repository is in an unprocessable state
         "500":
           content:
-            '*/*':
+            application/json:
               schema:
                 $ref: "#/components/schemas/Error"
           description: Internal server error
         "502":
           content:
-            '*/*':
+            application/json:
               schema:
                 $ref: "#/components/schemas/Error"
           description: Upstream failed to respond
@@ -80,31 +80,31 @@ paths:
       responses:
         "200":
           content:
-            '*/*':
+            application/json:
               schema:
                 $ref: "#/components/schemas/HelmRenderChartActionResponse"
           description: Success
         "400":
           content:
-            '*/*':
+            application/json:
               schema:
                 $ref: "#/components/schemas/Error"
           description: Bad request
         "422":
           content:
-            '*/*':
+            application/json:
               schema:
                 $ref: "#/components/schemas/Error"
           description: Repository is in an unprocessable state
         "500":
           content:
-            '*/*':
+            application/json:
               schema:
                 $ref: "#/components/schemas/Error"
           description: Internal server error
         "502":
           content:
-            '*/*':
+            application/json:
               schema:
                 $ref: "#/components/schemas/Error"
           description: Upstream failed to respond
@@ -127,31 +127,31 @@ paths:
       responses:
         "200":
           content:
-            '*/*':
+            application/json:
               schema:
                 $ref: "#/components/schemas/KustomizeRenderKustomizationActionResponse"
           description: Success
         "400":
           content:
-            '*/*':
+            application/json:
               schema:
                 $ref: "#/components/schemas/Error"
           description: Bad request
         "422":
           content:
-            '*/*':
+            application/json:
               schema:
                 $ref: "#/components/schemas/Error"
           description: Repository is in an unprocessable state
         "500":
           content:
-            '*/*':
+            application/json:
               schema:
                 $ref: "#/components/schemas/Error"
           description: Internal server error
         "502":
           content:
-            '*/*':
+            application/json:
               schema:
                 $ref: "#/components/schemas/Error"
           description: Upstream failed to respond
@@ -179,8 +179,7 @@ components:
         instance:
           type: string
       required:
-      - items
-      type: object
+      - title
     HelmGetChartMetadataAction:
       example:
         reference:
@@ -192,16 +191,16 @@ components:
           $ref: "#/components/schemas/HelmChartReference"
       required:
       - reference
-      type: object
     HelmGetChartMetadataActionResponse:
       example:
-        defaultValues: {}
+        defaultValues:
+          key: ""
       properties:
         defaultValues:
+          additionalProperties: true
           type: object
       required:
       - defaultValues
-      type: object
     HelmRenderChartAction:
       example:
         reference:
@@ -228,7 +227,8 @@ components:
           stringValuesFlat:
           - stringValuesFlat
           - stringValuesFlat
-          complexValues: {}
+          complexValues:
+            key: ""
           includeCRDs: true
           includeHooks: true
           ignoreMissingValueFiles: false
@@ -239,14 +239,15 @@ components:
           $ref: "#/components/schemas/HelmRenderParameters"
       required:
       - reference
-      type: object
     HelmRenderChartActionResponse:
       example:
         manifests:
         - source: source
-          content: {}
+          content:
+            key: ""
         - source: source
-          content: {}
+          content:
+            key: ""
         metadata:
           releaseName: releaseName
           namespace: namespace
@@ -255,7 +256,8 @@ components:
           - apiVersions
           kubeVersion: kubeVersion
           helmVersion: helmVersion
-          mergedValues: {}
+          mergedValues:
+            key: ""
           chartMetadata:
             name: name
             alias: alias
@@ -269,9 +271,9 @@ components:
           items:
             $ref: "#/components/schemas/Manifest"
           type: array
+          default: null
         metadata:
           $ref: "#/components/schemas/HelmRenderMetadata"
-      type: object
     KustomizeRenderKustomizationAction:
       example:
         reference:
@@ -283,15 +285,19 @@ components:
           - fileName: fileName
             manifests:
             - source: source
-              content: {}
+              content:
+                key: ""
             - source: source
-              content: {}
+              content:
+                key: ""
           - fileName: fileName
             manifests:
             - source: source
-              content: {}
+              content:
+                key: ""
             - source: source
-              content: {}
+              content:
+                key: ""
       properties:
         reference:
           $ref: "#/components/schemas/GitRepositoryPathReference"
@@ -299,20 +305,21 @@ components:
           $ref: "#/components/schemas/KustomizeRenderParameters"
       required:
       - reference
-      type: object
     KustomizeRenderKustomizationActionResponse:
       example:
         manifests:
         - source: source
-          content: {}
+          content:
+            key: ""
         - source: source
-          content: {}
+          content:
+            key: ""
       properties:
         manifests:
           items:
             $ref: "#/components/schemas/Manifest"
           type: array
-      type: object
+          default: null
     HelmRepositoryReference:
       oneOf:
       - $ref: "#/components/schemas/HelmChartRepositoryReference"
@@ -323,7 +330,6 @@ components:
           type: string
       required:
       - repositoryURL
-      type: object
     GitRepositoryReference:
       properties:
         repositoryURL:
@@ -333,7 +339,6 @@ components:
       required:
       - reference
       - repositoryURL
-      type: object
     HelmChartReference:
       oneOf:
       - $ref: "#/components/schemas/HelmChartRepositoryChartReference"
@@ -367,15 +372,16 @@ components:
     Manifest:
       example:
         source: source
-        content: {}
+        content:
+          key: ""
       properties:
         source:
           type: string
         content:
+          additionalProperties: true
           type: object
       required:
       - content
-      type: object
     HelmChartMetadata:
       example:
         name: name
@@ -398,11 +404,11 @@ components:
           items:
             $ref: "#/components/schemas/HelmChartMetadata"
           type: array
+          default: null
       required:
       - dependencies
       - name
       - version
-      type: object
     HelmRenderMetadata:
       example:
         releaseName: releaseName
@@ -412,7 +418,8 @@ components:
         - apiVersions
         kubeVersion: kubeVersion
         helmVersion: helmVersion
-        mergedValues: {}
+        mergedValues:
+          key: ""
         chartMetadata:
           name: name
           alias: alias
@@ -430,11 +437,13 @@ components:
           items:
             type: string
           type: array
+          default: null
         kubeVersion:
           type: string
         helmVersion:
           type: string
         mergedValues:
+          additionalProperties: true
           type: object
         chartMetadata:
           $ref: "#/components/schemas/HelmChartMetadata"
@@ -446,7 +455,6 @@ components:
       - mergedValues
       - namespace
       - releaseName
-      type: object
     HelmRenderParameters:
       example:
         releaseName: releaseName
@@ -468,7 +476,8 @@ components:
         stringValuesFlat:
         - stringValuesFlat
         - stringValuesFlat
-        complexValues: {}
+        complexValues:
+          key: ""
         includeCRDs: true
         includeHooks: true
         ignoreMissingValueFiles: false
@@ -483,10 +492,12 @@ components:
           items:
             type: string
           type: array
+          default: null
         valueFiles:
           items:
             type: string
           type: array
+          default: null
         values:
           additionalProperties:
             type: string
@@ -495,6 +506,7 @@ components:
           items:
             type: string
           type: array
+          default: null
         stringValues:
           additionalProperties:
             type: string
@@ -503,7 +515,9 @@ components:
           items:
             type: string
           type: array
+          default: null
         complexValues:
+          additionalProperties: true
           type: object
         includeCRDs:
           default: true
@@ -514,36 +528,41 @@ components:
         ignoreMissingValueFiles:
           default: false
           type: boolean
-      type: object
     KustomizeRenderParameters:
       example:
         manifestInjections:
         - fileName: fileName
           manifests:
           - source: source
-            content: {}
+            content:
+              key: ""
           - source: source
-            content: {}
+            content:
+              key: ""
         - fileName: fileName
           manifests:
           - source: source
-            content: {}
+            content:
+              key: ""
           - source: source
-            content: {}
+            content:
+              key: ""
       properties:
         manifestInjections:
           items:
             $ref: "#/components/schemas/KustomizeManifestInjection"
           type: array
-      type: object
+          default: null
     KustomizeManifestInjection:
       example:
         fileName: fileName
         manifests:
         - source: source
-          content: {}
+          content:
+            key: ""
         - source: source
-          content: {}
+          content:
+            key: ""
       properties:
         fileName:
           type: string
@@ -551,7 +570,7 @@ components:
           items:
             $ref: "#/components/schemas/Manifest"
           type: array
+          default: null
       required:
       - fileName
       - manifests
-      type: object

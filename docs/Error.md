@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Type** | Pointer to **string** |  | [optional] 
-**Title** | Pointer to **string** |  | [optional] 
+**Title** | **string** |  | 
 **Status** | Pointer to **float32** |  | [optional] 
 **Detail** | Pointer to **string** |  | [optional] 
 **Instance** | Pointer to **string** |  | [optional] 
@@ -14,7 +14,7 @@ Name | Type | Description | Notes
 
 ### NewError
 
-`func NewError() *Error`
+`func NewError(title string, ) *Error`
 
 NewError instantiates a new Error object
 This constructor will assign default values to properties that have it defined,
@@ -73,11 +73,6 @@ and a boolean to check if the value has been set.
 
 SetTitle sets Title field to given value.
 
-### HasTitle
-
-`func (o *Error) HasTitle() bool`
-
-HasTitle returns a boolean if a field has been set.
 
 ### GetStatus
 
