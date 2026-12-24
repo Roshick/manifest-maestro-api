@@ -15,3 +15,7 @@ run = "go vet -unreachable=false ./... && go test ./..."
 [tasks.api]
 description = "Regenerate the OpenAPI client (mirrors the package.json 'api' script)"
 run = "pnpm run api"
+
+[tasks.codegen-check]
+description = "Regenerate + gofmt and fail if anything changed (mirrors CI codegen check)"
+run = 'pnpm install --frozen-lockfile && pnpm run api && gofmt -w . && if [ -n "$(git status --porcelain)" ]; then git status --short; git diff; exit 1; fi'
