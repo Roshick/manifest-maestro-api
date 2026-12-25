@@ -4,11 +4,11 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**RepositoryURL** | **string** |  | 
-**ChartName** | **string** |  | 
-**ChartVersion** | Pointer to **string** |  | [optional] 
-**Reference** | **string** |  | 
-**Path** | Pointer to **string** |  | [optional] 
+**RepositoryURL** | **string** | URL of the git repository. Only github.com is allowed, as https://github.com/&lt;owner&gt;/&lt;repo&gt;, git@github.com:&lt;owner&gt;/&lt;repo&gt; or ssh://git@github.com/&lt;owner&gt;/&lt;repo&gt;. | 
+**ChartName** | **string** | Name of the chart within the repository. | 
+**ChartVersion** | Pointer to **string** | Version of the chart. Defaults to the newest version in the repository index. | [optional] 
+**Reference** | **string** | Git reference to check out - a branch, a tag, or a full 40-character commit hash. | 
+**Path** | Pointer to **string** | Path of the chart directory or kustomization directory inside the repository, relative to the repository root. Defaults to the repository root. Absolute paths and traversal segments are rejected. | [optional] 
 
 ## Methods
 

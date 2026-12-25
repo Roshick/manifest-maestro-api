@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**DefaultValues** | **map[string]interface{}** |  | 
+**DefaultValues** | **map[string]interface{}** | The chart&#39;s default values as parsed YAML. | 
 
 ## Methods
 

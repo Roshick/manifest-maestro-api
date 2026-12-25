@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Reference** | [**HelmChartReference**](HelmChartReference.md) |  | 
+**Reference** | [**HelmChartReference**](HelmChartReference.md) | The chart to read the metadata from. | 
 
 ## Methods
 

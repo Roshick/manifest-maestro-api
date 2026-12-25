@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Source** | Pointer to **string** |  | [optional] 
-**Content** | **map[string]interface{}** |  | 
+**Source** | Pointer to **string** | Where the manifest came from, e.g. the chart file or kustomization file it was rendered from. | [optional] 
+**Content** | **map[string]interface{}** | The parsed manifest. | 
 
 ## Methods
 

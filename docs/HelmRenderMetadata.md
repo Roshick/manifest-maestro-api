@@ -4,13 +4,13 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**ReleaseName** | **string** |  | 
-**Namespace** | **string** |  | 
-**ApiVersions** | **[]string** |  | 
-**KubeVersion** | **string** |  | 
-**HelmVersion** | **string** |  | 
-**MergedValues** | **map[string]interface{}** |  | 
-**ChartMetadata** | [**HelmChartMetadata**](HelmChartMetadata.md) |  | 
+**ReleaseName** | **string** | The release name used for the render. | 
+**Namespace** | **string** | The namespace used for the render. | 
+**ApiVersions** | **[]string** | The Kubernetes API versions the cluster targets. | 
+**KubeVersion** | **string** | The Kubernetes version the cluster targets. | 
+**HelmVersion** | **string** | The Helm version used for the render. | 
+**MergedValues** | **map[string]interface{}** | All values applied to the chart, merged in order (defaults, complex values, value files, key-value pairs). | 
+**ChartMetadata** | [**HelmChartMetadata**](HelmChartMetadata.md) | The chart&#39;s metadata. | 
 
 ## Methods
 

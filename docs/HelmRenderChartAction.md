@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Reference** | [**HelmChartReference**](HelmChartReference.md) |  | 
-**Parameters** | Pointer to [**HelmRenderParameters**](HelmRenderParameters.md) |  | [optional] 
+**Reference** | [**HelmChartReference**](HelmChartReference.md) | The chart to render. | 
+**Parameters** | Pointer to [**HelmRenderParameters**](HelmRenderParameters.md) | Render parameters applied on top of the chart&#39;s defaults. | [optional] 
 
 ## Methods
 

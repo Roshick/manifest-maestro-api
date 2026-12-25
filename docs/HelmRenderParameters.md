@@ -4,19 +4,19 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**ReleaseName** | Pointer to **string** |  | [optional] 
-**Namespace** | Pointer to **string** |  | [optional] 
-**KubeVersion** | Pointer to **string** |  | [optional] 
-**ApiVersions** | Pointer to **[]string** |  | [optional] 
-**ValueFiles** | Pointer to **[]string** |  | [optional] 
-**Values** | Pointer to **map[string]string** |  | [optional] 
-**ValuesFlat** | Pointer to **[]string** |  | [optional] 
-**StringValues** | Pointer to **map[string]string** |  | [optional] 
-**StringValuesFlat** | Pointer to **[]string** |  | [optional] 
-**ComplexValues** | Pointer to **map[string]interface{}** |  | [optional] 
-**IncludeCRDs** | Pointer to **bool** |  | [optional] [default to true]
-**IncludeHooks** | Pointer to **bool** |  | [optional] [default to true]
-**IgnoreMissingValueFiles** | Pointer to **bool** |  | [optional] [default to false]
+**ReleaseName** | Pointer to **string** | The release name used for the render. | [optional] 
+**Namespace** | Pointer to **string** | The namespace used for the render. | [optional] 
+**KubeVersion** | Pointer to **string** | The Kubernetes version the cluster targets, as a SemVer constraint. | [optional] 
+**ApiVersions** | Pointer to **[]string** | The Kubernetes API versions the cluster targets. | [optional] 
+**ValueFiles** | Pointer to **[]string** | Paths of value files inside the chart, applied in order (later files override earlier ones, like &#x60;helm template -f a.yaml -f b.yaml&#x60;). | [optional] 
+**Values** | Pointer to **map[string]string** | Key-value pairs applied as typed values (&#x60;helm --set&#x60; semantics). | [optional] 
+**ValuesFlat** | Pointer to **[]string** | Raw &#x60;key&#x3D;value&#x60; entries applied as typed values, e.g. &#x60;image.tag&#x3D;1.2.3&#x60;. | [optional] 
+**StringValues** | Pointer to **map[string]string** | Key-value pairs applied as strings (&#x60;helm --set-string&#x60; semantics). | [optional] 
+**StringValuesFlat** | Pointer to **[]string** | Raw &#x60;key&#x3D;value&#x60; entries applied as strings. | [optional] 
+**ComplexValues** | Pointer to **map[string]interface{}** | Arbitrary nested values applied as parsed YAML/JSON. | [optional] 
+**IncludeCRDs** | Pointer to **bool** | Whether to include the chart&#39;s CustomResourceDefinitions. | [optional] [default to true]
+**IncludeHooks** | Pointer to **bool** | Whether to include the chart&#39;s hooks. | [optional] [default to true]
+**IgnoreMissingValueFiles** | Pointer to **bool** | Whether missing valueFiles are ignored instead of failing the render. | [optional] [default to false]
 
 ## Methods
 
