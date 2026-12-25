@@ -1,7 +1,7 @@
 /*
 Manifest Maestro
 
-Renders Kubernetes manifests with the help of various tools such as Helm and Kustomize.
+Renders Kubernetes manifests from Helm charts and Kustomize kustomizations.  Charts and kustomizations are referenced by URL: Helm charts can come from an HTTP(S) or OCI chart repository or from a path inside a GitHub repository, kustomizations always come from a path inside a GitHub repository. All repositories are fetched by the service, so every request needs read permission for the referenced repository from the service's perspective.  The API is unauthenticated; only GitHub repositories are fetched and request bodies are capped at 32 MiB.
 
 API version: v1.3.0
 Contact: e.rieb@posteo.de
@@ -19,12 +19,17 @@ import (
 // checks if the HelmChartMetadata type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &HelmChartMetadata{}
 
-// HelmChartMetadata struct for HelmChartMetadata
+// HelmChartMetadata Metadata of a Helm chart (Chart.yaml).
 type HelmChartMetadata struct {
-	Name                 string              `json:"name"`
-	Alias                *string             `json:"alias,omitempty"`
-	Version              string              `json:"version"`
-	AppVersion           *string             `json:"appVersion,omitempty"`
+	// The chart's name.
+	Name string `json:"name"`
+	// The alias under which the chart is deployed, when it is a dependency.
+	Alias *string `json:"alias,omitempty"`
+	// The chart's version.
+	Version string `json:"version"`
+	// The version of the application the chart deploys.
+	AppVersion *string `json:"appVersion,omitempty"`
+	// The chart's dependencies, recursively.
 	Dependencies         []HelmChartMetadata `json:"dependencies"`
 	AdditionalProperties map[string]interface{}
 }

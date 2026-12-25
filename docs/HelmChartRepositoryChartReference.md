@@ -4,9 +4,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**RepositoryURL** | **string** |  | 
-**ChartName** | **string** |  | 
-**ChartVersion** | Pointer to **string** |  | [optional] 
+**RepositoryURL** | **string** | Base URL of the chart repository, e.g. https://charts.example.com/stable or oci://registry.example.com/charts. The host must be configured on the service. | 
+**ChartName** | **string** | Name of the chart within the repository. | 
+**ChartVersion** | Pointer to **string** | Version of the chart. Defaults to the newest version in the repository index. | [optional] 
 
 ## Methods
 

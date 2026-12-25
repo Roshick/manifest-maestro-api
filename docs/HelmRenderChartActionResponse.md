@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Manifests** | Pointer to [**[]Manifest**](Manifest.md) |  | [optional] 
-**Metadata** | Pointer to [**HelmRenderMetadata**](HelmRenderMetadata.md) |  | [optional] 
+**Manifests** | Pointer to [**[]Manifest**](Manifest.md) | The rendered Kubernetes manifests. | [optional] 
+**Metadata** | Pointer to [**HelmRenderMetadata**](HelmRenderMetadata.md) | The effective render metadata, including the merged values. | [optional] 
 
 ## Methods
 

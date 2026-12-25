@@ -4,11 +4,11 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Type** | Pointer to **string** |  | [optional] 
-**Title** | **string** |  | 
-**Status** | Pointer to **float32** |  | [optional] 
-**Detail** | Pointer to **string** |  | [optional] 
-**Instance** | Pointer to **string** |  | [optional] 
+**Type** | Pointer to **string** | Reserved, currently not populated. | [optional] 
+**Title** | **string** | Short, human-readable summary of the error. | 
+**Status** | Pointer to **float32** | Reserved, currently not populated. | [optional] 
+**Detail** | Pointer to **string** | Human-readable explanation of the error, set only when the client can act on it (e.g. an invalid URL). Internal details are never exposed. | [optional] 
+**Instance** | Pointer to **string** | Reserved, currently not populated. | [optional] 
 
 ## Methods
 

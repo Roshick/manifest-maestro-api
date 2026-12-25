@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**ManifestInjections** | Pointer to [**[]KustomizeManifestInjection**](KustomizeManifestInjection.md) |  | [optional] 
+**ManifestInjections** | Pointer to [**[]KustomizeManifestInjection**](KustomizeManifestInjection.md) | Additional manifests materialized inside the kustomization directory before the build. | [optional] 
 
 ## Methods
 

@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**RepositoryURL** | **string** |  | 
+**RepositoryURL** | **string** | Base URL of the chart repository, e.g. https://charts.example.com/stable or oci://registry.example.com/charts. The host must be configured on the service. | 
 
 ## Methods
 

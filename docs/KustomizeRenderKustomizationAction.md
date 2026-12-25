@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Reference** | [**GitRepositoryPathReference**](GitRepositoryPathReference.md) |  | 
-**Parameters** | Pointer to [**KustomizeRenderParameters**](KustomizeRenderParameters.md) |  | [optional] 
+**Reference** | [**GitRepositoryPathReference**](GitRepositoryPathReference.md) | The kustomization to render. | 
+**Parameters** | Pointer to [**KustomizeRenderParameters**](KustomizeRenderParameters.md) | Render parameters applied on top of the kustomization. | [optional] 
 
 ## Methods
 
