@@ -1,7 +1,7 @@
 /*
 Manifest Maestro
 
-Renders Kubernetes manifests with the help of various tools such as Helm and Kustomize.
+Renders Kubernetes manifests from Helm charts and Kustomize kustomizations.  Charts and kustomizations are referenced by URL: Helm charts can come from an HTTP(S) or OCI chart repository or from a path inside a GitHub repository, kustomizations always come from a path inside a GitHub repository. All repositories are fetched by the service, so every request needs read permission for the referenced repository from the service's perspective.  The API is unauthenticated; only GitHub repositories are fetched and request bodies are capped at 32 MiB.
 
 API version: v1.3.0
 Contact: e.rieb@posteo.de
@@ -21,8 +21,11 @@ var _ MappedNullable = &GitRepositoryPathReference{}
 
 // GitRepositoryPathReference struct for GitRepositoryPathReference
 type GitRepositoryPathReference struct {
-	RepositoryURL        string  `json:"repositoryURL"`
-	Reference            string  `json:"reference"`
+	// URL of the git repository. Only github.com is allowed, as https://github.com/<owner>/<repo>, git@github.com:<owner>/<repo> or ssh://git@github.com/<owner>/<repo>.
+	RepositoryURL string `json:"repositoryURL"`
+	// Git reference to check out - a branch, a tag, or a full 40-character commit hash.
+	Reference string `json:"reference"`
+	// Path of the chart directory or kustomization directory inside the repository, relative to the repository root. Defaults to the repository root. Absolute paths and traversal segments are rejected.
 	Path                 *string `json:"path,omitempty"`
 	AdditionalProperties map[string]interface{}
 }

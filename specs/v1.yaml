@@ -8,8 +8,17 @@ info:
     email: e.rieb@posteo.de
     name: Elias R.
     url: https://github.com/Roshick
-  description: Renders Kubernetes manifests with the help of various tools such as
-    Helm and Kustomize.
+  description: |-
+    Renders Kubernetes manifests from Helm charts and Kustomize kustomizations.
+
+    Charts and kustomizations are referenced by URL: Helm charts can come from
+    an HTTP(S) or OCI chart repository or from a path inside a GitHub repository,
+    kustomizations always come from a path inside a GitHub repository. All
+    repositories are fetched by the service, so every request needs read
+    permission for the referenced repository from the service's perspective.
+
+    The API is unauthenticated; only GitHub repositories are fetched and
+    request bodies are capped at 32 MiB.
   license:
     name: Copyright (c) 2025 Elias R.
     url: https://github.com/Roshick
@@ -25,9 +34,12 @@ paths:
     post:
       summary: Get Helm Chart Metadata
       description: |-
-        Retrieves metadata of specific version of a chart contained in the given repository.
+        Retrieves the metadata (name, version, dependencies, ...) of a specific
+        chart version contained in the given repository.
 
-        Service needs read permission on given repository.
+        The service needs read permission on the given repository. A 502
+        response means the repository itself failed to answer; retrying the
+        request may succeed.
       tags:
         - Helm
       operationId: postHelmGetChartMetadataAction
@@ -43,38 +55,46 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/HelmGetChartMetadataActionResponse'
-          description: Success
+          description: The chart's metadata and default values.
         "400":
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
-          description: Bad request
-        "422":
+          description: |-
+            The request could not be processed: malformed or missing fields,
+            invalid chart reference, or a chart/repository that does not exist.
+        "413":
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
-          description: Repository is in an unprocessable state
+          description: The request body exceeds the 32 MiB limit.
         "500":
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
-          description: Internal server error
+          description: The service failed to process a well-formed request.
         "502":
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
-          description: Upstream failed to respond
+          description: |-
+            The referenced repository (git host or chart registry) failed to
+            respond. Retrying the request may succeed.
   /rest/api/v1/helm/actions/render-chart:
     post:
       summary: Render Helm Chart
       description: |-
-        Renders Kubernetes manifests based on Helm chart provided in a repository.
+        Renders the Kubernetes manifests of a Helm chart from the given
+        repository, with optional render parameters (release name, namespace,
+        extra values, value files, ...).
 
-        Service needs read permission on given repository.
+        The service needs read permission on the given repository. A 502
+        response means the repository itself failed to answer; retrying the
+        request may succeed.
       tags:
         - Helm
       operationId: postHelmRenderChartAction
@@ -90,38 +110,47 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/HelmRenderChartActionResponse'
-          description: Success
+          description: The rendered manifests and the render metadata.
         "400":
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
-          description: Bad request
-        "422":
+          description: |-
+            The request could not be processed: malformed or missing fields,
+            invalid chart reference, invalid render parameters, or a chart
+            that fails to build or render.
+        "413":
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
-          description: Repository is in an unprocessable state
+          description: The request body exceeds the 32 MiB limit.
         "500":
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
-          description: Internal server error
+          description: The service failed to process a well-formed request.
         "502":
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
-          description: Upstream failed to respond
+          description: |-
+            The referenced repository (git host or chart registry) failed to
+            respond. Retrying the request may succeed.
   /rest/api/v1/kustomize/actions/render-kustomization:
     post:
       summary: Render Kustomize Kustomization
       description: |-
-        Renders Kubernetes manifests based on Kustomize Kustomization provided in repository.
+        Renders the Kubernetes manifests of a Kustomize kustomization from a
+        path inside a GitHub repository, with optional manifest injections.
 
-        Service needs read permission on given repository.
+        The service needs read permission on the given repository. Remote
+        references (http(s), ssh or git URLs) inside the kustomization are
+        rejected. A 502 response means the repository itself failed to answer;
+        retrying the request may succeed.
       tags:
         - Kustomize
       operationId: postKustomizeRenderKustomizationAction
@@ -137,111 +166,154 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/KustomizeRenderKustomizationActionResponse'
-          description: Success
+          description: The rendered manifests.
         "400":
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
-          description: Bad request
-        "422":
+          description: |-
+            The request could not be processed: malformed or missing fields,
+            invalid repository reference, or a kustomization that does not
+            exist or fails to build.
+        "413":
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
-          description: Repository is in an unprocessable state
+          description: The request body exceeds the 32 MiB limit.
         "500":
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
-          description: Internal server error
+          description: The service failed to process a well-formed request.
         "502":
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
-          description: Upstream failed to respond
+          description: |-
+            The referenced repository (git host or chart registry) failed to
+            respond. Retrying the request may succeed.
 components:
   schemas:
     Error:
       type: object
+      description: |-
+        Error representation following the RFC 9457 field names. Only title is
+        always set; detail is set for errors the client can act on. The type,
+        status and instance fields are reserved and currently not populated.
       properties:
         type:
           type: string
+          description: Reserved, currently not populated.
         title:
           type: string
+          description: Short, human-readable summary of the error.
         status:
           type: number
+          description: Reserved, currently not populated.
         detail:
           type: string
+          description: |-
+            Human-readable explanation of the error, set only when the client
+            can act on it (e.g. an invalid URL). Internal details are never
+            exposed.
         instance:
           type: string
+          description: Reserved, currently not populated.
       required:
         - title
     HelmGetChartMetadataAction:
       type: object
+      description: Request to retrieve the metadata of a chart.
       properties:
         reference:
+          description: The chart to read the metadata from.
           $ref: '#/components/schemas/HelmChartReference'
       required:
         - reference
     HelmGetChartMetadataActionResponse:
       type: object
+      description: The chart's metadata answer.
       properties:
         defaultValues:
           type: object
           additionalProperties: true
+          description: The chart's default values as parsed YAML.
       required:
         - defaultValues
     HelmRenderChartAction:
       type: object
+      description: Request to render a chart into Kubernetes manifests.
       properties:
         reference:
+          description: The chart to render.
           $ref: '#/components/schemas/HelmChartReference'
         parameters:
+          description: Render parameters applied on top of the chart's defaults.
           $ref: '#/components/schemas/HelmRenderParameters'
       required:
         - reference
     HelmRenderChartActionResponse:
       type: object
+      description: The render result.
       properties:
         manifests:
           items:
             $ref: '#/components/schemas/Manifest'
           type: array
+          description: The rendered Kubernetes manifests.
         metadata:
+          description: The effective render metadata, including the merged values.
           $ref: '#/components/schemas/HelmRenderMetadata'
     KustomizeRenderKustomizationAction:
       type: object
+      description: Request to render a kustomization into Kubernetes manifests.
       properties:
         reference:
+          description: The kustomization to render.
           $ref: '#/components/schemas/KustomizationReference'
         parameters:
+          description: Render parameters applied on top of the kustomization.
           $ref: '#/components/schemas/KustomizeRenderParameters'
       required:
         - reference
     KustomizeRenderKustomizationActionResponse:
       type: object
+      description: The render result.
       properties:
         manifests:
           type: array
           items:
             $ref: '#/components/schemas/Manifest'
+          description: The rendered Kubernetes manifests.
     HelmChartRepositoryReference:
       type: object
+      description: A chart in an HTTP(S) or OCI chart repository.
       properties:
         repositoryURL:
           type: string
+          description: |-
+            Base URL of the chart repository, e.g. https://charts.example.com/stable
+            or oci://registry.example.com/charts. The host must be configured
+            on the service.
       required:
         - repositoryURL
     GitRepositoryReference:
       type: object
+      description: A path inside a git repository.
       properties:
         repositoryURL:
           type: string
+          description: |-
+            URL of the git repository. Only github.com is allowed, as
+            https://github.com/<owner>/<repo>, git@github.com:<owner>/<repo> or
+            ssh://git@github.com/<owner>/<repo>.
         reference:
           type: string
+          description: Git reference to check out - a branch, a tag, or a full 40-character commit hash.
       required:
         - repositoryURL
         - reference
@@ -249,14 +321,19 @@ components:
       oneOf:
         - $ref: '#/components/schemas/HelmChartRepositoryChartReference'
         - $ref: '#/components/schemas/GitRepositoryPathReference'
+      description: |-
+        Either a chart in a chart repository (identified by chart name and
+        version) or a chart directory inside a GitHub repository.
     HelmChartRepositoryChartReference:
       allOf:
         - $ref: '#/components/schemas/HelmChartRepositoryReference'
         - properties:
             chartName:
               type: string
+              description: Name of the chart within the repository.
             chartVersion:
               type: string
+              description: Version of the chart. Defaults to the newest version in the repository index.
           required:
             - chartName
     KustomizationReference:
@@ -268,54 +345,76 @@ components:
         - properties:
             path:
               type: string
+              description: |-
+                Path of the chart directory or kustomization directory inside
+                the repository, relative to the repository root. Defaults to
+                the repository root. Absolute paths and traversal segments are
+                rejected.
     Manifest:
       type: object
+      description: A single rendered Kubernetes manifest.
       properties:
         source:
           type: string
+          description: Where the manifest came from, e.g. the chart file or kustomization file it was rendered from.
         content:
           type: object
           additionalProperties: true
+          description: The parsed manifest.
       required:
         - content
     HelmChartMetadata:
       type: object
+      description: Metadata of a Helm chart (Chart.yaml).
       properties:
         name:
           type: string
+          description: The chart's name.
         alias:
           type: string
+          description: The alias under which the chart is deployed, when it is a dependency.
         version:
           type: string
+          description: The chart's version.
         appVersion:
           type: string
+          description: The version of the application the chart deploys.
         dependencies:
           type: array
           items:
             $ref: '#/components/schemas/HelmChartMetadata'
+          description: The chart's dependencies, recursively.
       required:
         - name
         - version
         - dependencies
     HelmRenderMetadata:
       type: object
+      description: The effective metadata of a chart render.
       properties:
         releaseName:
           type: string
+          description: The release name used for the render.
         namespace:
           type: string
+          description: The namespace used for the render.
         apiVersions:
           items:
             type: string
           type: array
+          description: The Kubernetes API versions the cluster targets.
         kubeVersion:
           type: string
+          description: The Kubernetes version the cluster targets.
         helmVersion:
           type: string
+          description: The Helm version used for the render.
         mergedValues:
           type: object
           additionalProperties: true
+          description: All values applied to the chart, merged in order (defaults, complex values, value files, key-value pairs).
         chartMetadata:
+          description: The chart's metadata.
           $ref: '#/components/schemas/HelmChartMetadata'
       required:
         - releaseName
@@ -327,65 +426,90 @@ components:
         - chartMetadata
     HelmRenderParameters:
       type: object
+      description: |-
+        Render parameters applied on top of the chart's default values. The
+        merge order is: chart defaults, then complexValues, then valueFiles
+        (later files win), then values/valuesFlat, and finally
+        stringValues/stringValuesFlat.
       properties:
         releaseName:
           type: string
+          description: The release name used for the render.
         namespace:
           type: string
+          description: The namespace used for the render.
         kubeVersion:
           type: string
+          description: The Kubernetes version the cluster targets, as a SemVer constraint.
         apiVersions:
           items:
             type: string
           type: array
+          description: The Kubernetes API versions the cluster targets.
         valueFiles:
           items:
             type: string
           type: array
+          description: |-
+            Paths of value files inside the chart, applied in order (later
+            files override earlier ones, like `helm template -f a.yaml -f b.yaml`).
         values:
           type: object
           additionalProperties:
             type: string
+          description: Key-value pairs applied as typed values (`helm --set` semantics).
         valuesFlat:
           items:
             type: string
           type: array
+          description: Raw `key=value` entries applied as typed values, e.g. `image.tag=1.2.3`.
         stringValues:
           type: object
           additionalProperties:
             type: string
+          description: Key-value pairs applied as strings (`helm --set-string` semantics).
         stringValuesFlat:
           items:
             type: string
           type: array
+          description: Raw `key=value` entries applied as strings.
         complexValues:
           type: object
           additionalProperties: true
+          description: Arbitrary nested values applied as parsed YAML/JSON.
         includeCRDs:
           default: true
           type: boolean
+          description: Whether to include the chart's CustomResourceDefinitions.
         includeHooks:
           default: true
           type: boolean
+          description: Whether to include the chart's hooks.
         ignoreMissingValueFiles:
           default: false
           type: boolean
+          description: Whether missing valueFiles are ignored instead of failing the render.
     KustomizeRenderParameters:
       type: object
+      description: Render parameters for a kustomization.
       properties:
         manifestInjections:
           items:
             $ref: '#/components/schemas/KustomizeManifestInjection'
           type: array
+          description: Additional manifests materialized inside the kustomization directory before the build.
     KustomizeManifestInjection:
       type: object
+      description: Additional manifests to inject into a kustomization build.
       properties:
         fileName:
           type: string
+          description: File name under which the manifests are materialized inside the kustomization directory.
         manifests:
           items:
             $ref: '#/components/schemas/Manifest'
           type: array
+          description: The manifests to inject.
       required:
         - fileName
         - manifests

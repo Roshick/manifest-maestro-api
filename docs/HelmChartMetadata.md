@@ -4,11 +4,11 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Name** | **string** |  | 
-**Alias** | Pointer to **string** |  | [optional] 
-**Version** | **string** |  | 
-**AppVersion** | Pointer to **string** |  | [optional] 
-**Dependencies** | [**[]HelmChartMetadata**](HelmChartMetadata.md) |  | 
+**Name** | **string** | The chart&#39;s name. | 
+**Alias** | Pointer to **string** | The alias under which the chart is deployed, when it is a dependency. | [optional] 
+**Version** | **string** | The chart&#39;s version. | 
+**AppVersion** | Pointer to **string** | The version of the application the chart deploys. | [optional] 
+**Dependencies** | [**[]HelmChartMetadata**](HelmChartMetadata.md) | The chart&#39;s dependencies, recursively. | 
 
 ## Methods
 

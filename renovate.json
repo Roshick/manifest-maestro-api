@@ -7,6 +7,15 @@
     ":automergeMinor"
   ],
   "semanticCommits": "enabled",
+  "packageRules": [
+    {
+      "description": "Hold npm/pnpm updates for 3 days so Renovate never proposes a version that is still inside pnpm's minimumReleaseAge supply-chain quarantine (which fails `pnpm install --frozen-lockfile` in CI). The npm manager covers pnpm lockfiles too; there is no separate pnpm or node manager.",
+      "matchManagers": [
+        "npm"
+      ],
+      "minimumReleaseAge": "3 days"
+    }
+  ],
   "postUpdateOptions": [
     "gomodTidy",
     "gomodUpdateImportPaths"

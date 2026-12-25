@@ -1,7 +1,7 @@
 /*
 Manifest Maestro
 
-Renders Kubernetes manifests with the help of various tools such as Helm and Kustomize.
+Renders Kubernetes manifests from Helm charts and Kustomize kustomizations.  Charts and kustomizations are referenced by URL: Helm charts can come from an HTTP(S) or OCI chart repository or from a path inside a GitHub repository, kustomizations always come from a path inside a GitHub repository. All repositories are fetched by the service, so every request needs read permission for the referenced repository from the service's perspective.  The API is unauthenticated; only GitHub repositories are fetched and request bodies are capped at 32 MiB.
 
 API version: v1.3.0
 Contact: e.rieb@posteo.de
@@ -19,13 +19,18 @@ import (
 // checks if the Error type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &Error{}
 
-// Error struct for Error
+// Error Error representation following the RFC 9457 field names. Only title is always set; detail is set for errors the client can act on. The type, status and instance fields are reserved and currently not populated.
 type Error struct {
-	Type                 *string  `json:"type,omitempty"`
-	Title                string   `json:"title"`
-	Status               *float32 `json:"status,omitempty"`
-	Detail               *string  `json:"detail,omitempty"`
-	Instance             *string  `json:"instance,omitempty"`
+	// Reserved, currently not populated.
+	Type *string `json:"type,omitempty"`
+	// Short, human-readable summary of the error.
+	Title string `json:"title"`
+	// Reserved, currently not populated.
+	Status *float32 `json:"status,omitempty"`
+	// Human-readable explanation of the error, set only when the client can act on it (e.g. an invalid URL). Internal details are never exposed.
+	Detail *string `json:"detail,omitempty"`
+	// Reserved, currently not populated.
+	Instance             *string `json:"instance,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
