@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**FileName** | **string** |  | 
-**Manifests** | [**[]Manifest**](Manifest.md) |  | 
+**FileName** | **string** | File name under which the manifests are materialized inside the kustomization directory. | 
+**Manifests** | [**[]Manifest**](Manifest.md) | The manifests to inject. | 
 
 ## Methods
 

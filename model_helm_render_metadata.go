@@ -1,7 +1,7 @@
 /*
 Manifest Maestro
 
-Renders Kubernetes manifests with the help of various tools such as Helm and Kustomize.
+Renders Kubernetes manifests from Helm charts and Kustomize kustomizations.  Charts and kustomizations are referenced by URL: Helm charts can come from an HTTP(S) or OCI chart repository or from a path inside a GitHub repository, kustomizations always come from a path inside a GitHub repository. All repositories are fetched by the service, so every request needs read permission for the referenced repository from the service's perspective.  The API is unauthenticated; only GitHub repositories are fetched and request bodies are capped at 32 MiB.
 
 API version: v1.3.0
 Contact: e.rieb@posteo.de
@@ -19,15 +19,22 @@ import (
 // checks if the HelmRenderMetadata type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &HelmRenderMetadata{}
 
-// HelmRenderMetadata struct for HelmRenderMetadata
+// HelmRenderMetadata The effective metadata of a chart render.
 type HelmRenderMetadata struct {
-	ReleaseName          string                 `json:"releaseName"`
-	Namespace            string                 `json:"namespace"`
-	ApiVersions          []string               `json:"apiVersions"`
-	KubeVersion          string                 `json:"kubeVersion"`
-	HelmVersion          string                 `json:"helmVersion"`
-	MergedValues         map[string]interface{} `json:"mergedValues"`
-	ChartMetadata        HelmChartMetadata      `json:"chartMetadata"`
+	// The release name used for the render.
+	ReleaseName string `json:"releaseName"`
+	// The namespace used for the render.
+	Namespace string `json:"namespace"`
+	// The Kubernetes API versions the cluster targets.
+	ApiVersions []string `json:"apiVersions"`
+	// The Kubernetes version the cluster targets.
+	KubeVersion string `json:"kubeVersion"`
+	// The Helm version used for the render.
+	HelmVersion string `json:"helmVersion"`
+	// All values applied to the chart, merged in order (defaults, complex values, value files, key-value pairs).
+	MergedValues map[string]interface{} `json:"mergedValues"`
+	// The chart's metadata.
+	ChartMetadata        HelmChartMetadata `json:"chartMetadata"`
 	AdditionalProperties map[string]interface{}
 }
 

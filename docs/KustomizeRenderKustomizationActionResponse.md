@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Manifests** | Pointer to [**[]Manifest**](Manifest.md) |  | [optional] 
+**Manifests** | Pointer to [**[]Manifest**](Manifest.md) | The rendered Kubernetes manifests. | [optional] 
 
 ## Methods
 

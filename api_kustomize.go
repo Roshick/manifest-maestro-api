@@ -1,7 +1,7 @@
 /*
 Manifest Maestro
 
-Renders Kubernetes manifests with the help of various tools such as Helm and Kustomize.
+Renders Kubernetes manifests from Helm charts and Kustomize kustomizations.  Charts and kustomizations are referenced by URL: Helm charts can come from an HTTP(S) or OCI chart repository or from a path inside a GitHub repository, kustomizations always come from a path inside a GitHub repository. All repositories are fetched by the service, so every request needs read permission for the referenced repository from the service's perspective.  The API is unauthenticated; only GitHub repositories are fetched and request bodies are capped at 32 MiB.
 
 API version: v1.3.0
 Contact: e.rieb@posteo.de
@@ -40,9 +40,13 @@ func (r ApiPostKustomizeRenderKustomizationActionRequest) Execute() (*KustomizeR
 /*
 PostKustomizeRenderKustomizationAction Render Kustomize Kustomization
 
-Renders Kubernetes manifests based on Kustomize Kustomization provided in repository.
+Renders the Kubernetes manifests of a Kustomize kustomization from a
+path inside a GitHub repository, with optional manifest injections.
 
-Service needs read permission on given repository.
+The service needs read permission on the given repository. Remote
+references (http(s), ssh or git URLs) inside the kustomization are
+rejected. A 502 response means the repository itself failed to answer;
+retrying the request may succeed.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return ApiPostKustomizeRenderKustomizationActionRequest
@@ -131,7 +135,7 @@ func (a *KustomizeAPIService) PostKustomizeRenderKustomizationActionExecute(r Ap
 			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
-		if localVarHTTPResponse.StatusCode == 422 {
+		if localVarHTTPResponse.StatusCode == 413 {
 			var v Error
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {

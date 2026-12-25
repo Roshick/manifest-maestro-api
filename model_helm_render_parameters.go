@@ -1,7 +1,7 @@
 /*
 Manifest Maestro
 
-Renders Kubernetes manifests with the help of various tools such as Helm and Kustomize.
+Renders Kubernetes manifests from Helm charts and Kustomize kustomizations.  Charts and kustomizations are referenced by URL: Helm charts can come from an HTTP(S) or OCI chart repository or from a path inside a GitHub repository, kustomizations always come from a path inside a GitHub repository. All repositories are fetched by the service, so every request needs read permission for the referenced repository from the service's perspective.  The API is unauthenticated; only GitHub repositories are fetched and request bodies are capped at 32 MiB.
 
 API version: v1.3.0
 Contact: e.rieb@posteo.de
@@ -18,21 +18,34 @@ import (
 // checks if the HelmRenderParameters type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &HelmRenderParameters{}
 
-// HelmRenderParameters struct for HelmRenderParameters
+// HelmRenderParameters Render parameters applied on top of the chart's default values. The merge order is: chart defaults, then complexValues, then valueFiles (later files win), then values/valuesFlat, and finally stringValues/stringValuesFlat.
 type HelmRenderParameters struct {
-	ReleaseName             *string                `json:"releaseName,omitempty"`
-	Namespace               *string                `json:"namespace,omitempty"`
-	KubeVersion             *string                `json:"kubeVersion,omitempty"`
-	ApiVersions             []string               `json:"apiVersions,omitempty"`
-	ValueFiles              []string               `json:"valueFiles,omitempty"`
-	Values                  *map[string]string     `json:"values,omitempty"`
-	ValuesFlat              []string               `json:"valuesFlat,omitempty"`
-	StringValues            *map[string]string     `json:"stringValues,omitempty"`
-	StringValuesFlat        []string               `json:"stringValuesFlat,omitempty"`
-	ComplexValues           map[string]interface{} `json:"complexValues,omitempty"`
-	IncludeCRDs             *bool                  `json:"includeCRDs,omitempty"`
-	IncludeHooks            *bool                  `json:"includeHooks,omitempty"`
-	IgnoreMissingValueFiles *bool                  `json:"ignoreMissingValueFiles,omitempty"`
+	// The release name used for the render.
+	ReleaseName *string `json:"releaseName,omitempty"`
+	// The namespace used for the render.
+	Namespace *string `json:"namespace,omitempty"`
+	// The Kubernetes version the cluster targets, as a SemVer constraint.
+	KubeVersion *string `json:"kubeVersion,omitempty"`
+	// The Kubernetes API versions the cluster targets.
+	ApiVersions []string `json:"apiVersions,omitempty"`
+	// Paths of value files inside the chart, applied in order (later files override earlier ones, like `helm template -f a.yaml -f b.yaml`).
+	ValueFiles []string `json:"valueFiles,omitempty"`
+	// Key-value pairs applied as typed values (`helm --set` semantics).
+	Values *map[string]string `json:"values,omitempty"`
+	// Raw `key=value` entries applied as typed values, e.g. `image.tag=1.2.3`.
+	ValuesFlat []string `json:"valuesFlat,omitempty"`
+	// Key-value pairs applied as strings (`helm --set-string` semantics).
+	StringValues *map[string]string `json:"stringValues,omitempty"`
+	// Raw `key=value` entries applied as strings.
+	StringValuesFlat []string `json:"stringValuesFlat,omitempty"`
+	// Arbitrary nested values applied as parsed YAML/JSON.
+	ComplexValues map[string]interface{} `json:"complexValues,omitempty"`
+	// Whether to include the chart's CustomResourceDefinitions.
+	IncludeCRDs *bool `json:"includeCRDs,omitempty"`
+	// Whether to include the chart's hooks.
+	IncludeHooks *bool `json:"includeHooks,omitempty"`
+	// Whether missing valueFiles are ignored instead of failing the render.
+	IgnoreMissingValueFiles *bool `json:"ignoreMissingValueFiles,omitempty"`
 	AdditionalProperties    map[string]interface{}
 }
 
